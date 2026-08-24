@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Local AI/vector database
+chroma_data/
+
+# Local repository clones
+repositories/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db.env
+venv/
+.venv/
+__pycache__/
+repositories/
+chroma_data/
+.vscode/

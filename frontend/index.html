@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="CodePilot AI - AI-powered GitHub repository analysis"
+    >
+
+    <title>CodePilot AI</title>
+
+    <link
+        rel="stylesheet"
+        href="/frontend/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <header>
+
+            <h1>
+                <span class="brand-mark">&gt;_</span>
+                CodePilot AI
+            </h1>
+
+            <p>
+                AI-powered GitHub repository analysis
+            </p>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             REPOSITORY ANALYSIS
+             ===================================================== -->
+
+        <section class="card">
+
+            <h2>
+                Analyze Repository
+            </h2>
+
+            <p class="description">
+                Connect a public GitHub repository and let
+                CodePilot understand your codebase.
+            </p>
+
+
+            <!-- GITHUB REPOSITORY URL -->
+
+            <input
+                type="text"
+                id="githubUrl"
+                placeholder="https://github.com/username/repository"
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+
+            <!-- ANALYZE -->
+
+            <button
+                type="button"
+                id="analyzeButton"
+            >
+                Analyze Repository
+            </button>
+
+
+            <!-- BACKEND STATUS -->
+
+            <div id="cloneStatus"></div>
+
+
+
+            <!-- =================================================
+                 FEATURES
+                 ================================================= -->
+
+            <div class="feature-grid">
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        🔍
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Smart Analysis
+                        </h3>
+
+                        <p>
+                            Understand repository structure
+                            automatically.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        🧠
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            AI Understanding
+                        </h3>
+
+                        <p>
+                            Ask questions about your
+                            codebase using AI.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        📄
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Source-Aware
+                        </h3>
+
+                        <p>
+                            Answers are grounded in your
+                            repository.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             ASK CODEPILOT
+             Hidden until repository analysis succeeds
+             ===================================================== -->
+
+        <section
+            class="card"
+            id="questionSection"
+            style="display: none;"
+        >
+
+
+            <div class="section-heading">
+
+
+                <div class="section-icon">
+                    &gt;_
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Ask CodePilot
+                    </h2>
+
+                    <p class="description">
+                        Ask anything about the analyzed repository.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- QUESTION -->
+
+            <textarea
+                id="question"
+                placeholder="Ask a question about your repository..."
+                spellcheck="false"
+            ></textarea>
+
+
+
+            <!-- ASK -->
+
+            <button
+                type="button"
+                id="askButton"
+            >
+                Ask CodePilot
+            </button>
+
+
+
+            <!-- =================================================
+                 SUGGESTIONS
+                 ================================================= -->
+
+            <div class="suggestions">
+
+
+                <span class="suggestion-label">
+                    Try asking
+                </span>
+
+
+                <div class="suggestion-list">
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        data-question="What does this repository do?"
+                    >
+                        What does this repository do?
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        data-question="What technologies are used?"
+                    >
+                        What technologies are used?
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        data-question="Explain the project architecture"
+                    >
+                        Explain the project architecture
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion"
+                        data-question="What are the main features?"
+                    >
+                        What are the main features?
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             AI ANSWER
+             Hidden until user asks a question
+             ===================================================== -->
+
+        <section
+            class="card"
+            id="answerSection"
+            style="display: none;"
+        >
+
+
+            <div class="section-heading">
+
+
+                <div class="section-icon">
+                    AI
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        CodePilot Answer
+                    </h2>
+
+                    <p class="description">
+                        AI-generated answer based on your repository.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ANSWER -->
+
+            <div id="answer"></div>
+
+
+
+            <!-- =================================================
+                 SOURCES
+                 ================================================= -->
+
+            <h3 class="sources-title">
+                Sources
+            </h3>
+
+
+            <ul id="sources"></ul>
+
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script src="/frontend/script.js"></script>
+
+
+</body>
+
+</html>
